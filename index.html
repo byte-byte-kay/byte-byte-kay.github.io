@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Valley</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f3f3f1;
+      --text: #111111;
+      --muted: #777777;
+      --line: #e8e8e8;
+      --hover: #ecece8;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0b0b;
+      --surface: #151515;
+      --text: #eeeeee;
+      --muted: #8f8f8f;
+      --line: #242424;
+      --hover: #1d1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: light dark;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      display: flex;
+      justify-content: center;
+      padding: 56px 20px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    main {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .theme-toggle {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--text);
+      background: var(--surface);
+    }
+
+    .theme-toggle svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+    }
+
+    .sun-icon { display: none; }
+    .moon-icon { display: block; }
+
+    [data-theme="dark"] .sun-icon { display: block; }
+    [data-theme="dark"] .moon-icon { display: none; }
+
+    .profile {
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 390px;
+    }
+
+    .links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 58px;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(to bottom, var(--surface), var(--hover));
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+      border-radius: 14px;
+      padding: 13px 15px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .link-card:hover {
+      background: linear-gradient(to bottom, var(--hover), var(--surface));
+      border-color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .link-text {
+      display: grid;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .desc {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 13px;
+      flex: 0 0 auto;
+    }
+
+    footer {
+      margin-top: 36px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="profile" aria-label="Profile">
+      <span class="eyebrow" id="dateText"></span>
+
+      <div class="title-row">
+        <h1>project valley</h1>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir" title="Tema değiştir">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="bio">some things</p>
+    </section>
+
+    <section class="links" id="links" aria-label="Bağlantılar"></section>
+
+    <footer>© 2026</footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const button = document.getElementById('themeToggle');
+    const linksContainer = document.getElementById('links');
+
+    const links = [
+      {
+        title: 'website',
+        desc: 'projects, notes, and updates',
+        url: 'https://example.com',
+        arrow: '↗'
+      },
+      {
+        title: 'github',
+        desc: 'code and experiments',
+        url: 'https://github.com',
+        arrow: '↗'
+      },
+      {
+        title: 'x / twitter',
+        desc: 'thoughts and announcements',
+        url: 'https://x.com',
+        arrow: '↗'
+      },
+      {
+        title: 'email',
+        desc: 'hello@example.com',
+        url: 'mailto:hello@example.com',
+        arrow: '→'
+      }
+    ];
+
+    linksContainer.innerHTML = links.map((link) => `
+      <a class="link-card" href="${link.url}" target="${link.url.startsWith('mailto:') ? '_self' : '_blank'}" rel="noreferrer">
+        <span class="link-text">
+          <span class="title">${link.title}</span>
+          <span class="desc">${link.desc}</span>
+        </span>
+        <span class="arrow">${link.arrow}</span>
+      </a>
+    `).join('');
+
+    const savedTheme = localStorage.getItem('theme');
+    const dateText = document.getElementById('dateText');
+
+    const now = new Date();
+    const formattedDate = now.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric'
+    });
+
+    dateText.textContent = formattedDate;
+
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+    }
+
+    if (savedTheme) setTheme(savedTheme);
+
+    button.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
